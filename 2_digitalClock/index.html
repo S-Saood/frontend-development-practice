@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Clock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #090d12;
+  color: #f5f7fa;
+  font-family: "Inter", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 18px;
+}
+
+
+
+.clock-container {
+  width: 100%;
+  max-width: 760px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: #c6f36a;
+  color: #10150b;
+  border-radius: 11px;
+  font-size: 25px;
+}
+
+.accent {
+  color: #c6f36a;
+}
+
+.status {
+  color: #87919c;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot,
+.live-label::first-letter {
+  color: #c6f36a;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #c6f36a;
+  border-radius: 50%;
+}
+
+.clock-card {
+  background: linear-gradient(145deg, #171e27, #10161e);
+  border: 1px solid #28313c;
+  border-radius: 25px;
+  padding: 38px 42px;
+  box-shadow: 0 25px 70px #0005;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eyebrow,
+.footer-label,
+.info-label {
+  font-size: 10px;
+  color: #84909d;
+  letter-spacing: 1.8px;
+  font-weight: 600;
+}
+
+.live-label {
+  color: #c6f36a;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.time-display {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 35px 0 22px;
+}
+
+.time {
+  font-family: "DM Mono", monospace;
+  font-size: clamp(75px, 13vw, 125px);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -8px;
+  color: #f4f7f1;
+}
+
+
+.time-minutes {
+  font-family: "DM Mono", monospace;
+  font-size: clamp(75px, 13vw, 125px);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -8px;
+  color: #f4f7f1;
+}
+
+.seconds-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.seconds {
+  font-family: "DM Mono", monospace;
+  font-size: 27px;
+  color: #c6f36a;
+}
+
+.ampm {
+  font-size: 13px;
+  font-weight: 700;
+  color: #a1aab5;
+  letter-spacing: 2px;
+}
+
+.date-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a7b0ba;
+  font-size: 14px;
+}
+
+.calendar-icon {
+  color: #c6f36a;
+  font-size: 18px;
+}
+
+.divider {
+  height: 1px;
+  background: #2a333d;
+  margin: 35px 0 25px;
+}
+
+.clock-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.clock-footer p {
+  margin-top: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e1e6ec;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #131a22;
+  border: 1px solid #27313c;
+  padding: 22px;
+  border-radius: 18px;
+}
+
+.info-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #c6f36a14;
+  color: #c6f36a;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.info-card h3 {
+  font-size: 16px;
+  margin-top: 7px;
+}
+
+.info-card p {
+  color: #84909d;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  color: #65717e;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 28px;
+}
+
+@media (max-width: 550px) {
+  .clock-card {
+    padding: 28px 20px;
+  }
+
+  .time {
+    letter-spacing: -5px;
+  }
+
+  .clock-footer {
+    flex-wrap: wrap;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .date-display {
+    font-size: 12px;
+  }
+}
+
+</style>
+<body>
+  
+
+  <main class="clock-container">
+
+    <header class="topbar">
+      <div class="logo">
+        <div class="logo-icon">◷</div>
+        <span>Chrono<span class="accent">.</span></span>
+      </div>
+      <div class="status">
+        <span class="status-dot"></span>
+        LOCAL TIME
+      </div>
+    </header>
+
+    <section class="clock-card">
+      <div class="card-top">
+        <span class="eyebrow">YOUR CURRENT TIME</span>
+        <span class="live-label">● LIVE CLOCK</span>
+      </div>
+
+      <div class="time-display">
+        <span class="time">10</span>
+        <span class="dott">:</span>
+
+        <span class="time-minutes ">:42</span>
+        <div class="seconds-column">
+          <span class="seconds">36</span>
+          <span class="ampm">PM</span>
+        </div>
+      </div>
+
+      <div class="date-display">
+        <span class="calendar-icon">▦</span>
+        <span class="date">Saturday, December 27, 2026</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="clock-footer">
+        <div>
+          <span class="footer-label">TIMEZONE</span>
+          <p>Asia / Kolkata</p>
+        </div>
+        <div class="utc">
+          <span class="footer-label">UTC OFFSET</span>
+          <p>UTC +05:30</p>
+        </div>
+        <div class="format">
+          <span class="footer-label">FORMAT</span>
+          <p>12-HOUR</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="info-card">
+        <div class="info-icon">◷</div>
+        <div>
+          <span class="info-label">TODAY</span>
+          <h3>Saturday</h3>
+          <p>Day 361 of 2026</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">⌁</div>
+        <div>
+          <span class="info-label">TIME FORMAT</span>
+          <h3>12-Hour</h3>
+          <p>AM / PM display</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Designed for every second.</span>
+      <span>CHRONO © 2026</span>
+    </footer>
+
+  </main>
+        <script src="./script.js" async defer></script>
+
+</body>
+</html>

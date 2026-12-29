@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch | Time Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #050908;
+  --card: #080e0d;
+  --green: #42f36a;
+  --green-dark: #16b94a;
+  --white: #f5f7f6;
+  --muted: #929b98;
+  --border: rgba(255, 255, 255, 0.10);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: 'Inter', sans-serif;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 0% 50%, rgba(20, 180, 65, 0.13), transparent 35%),
+    radial-gradient(ellipse at 100% 10%, rgba(20, 180, 65, 0.12), transparent 30%),
+    var(--bg);
+}
+
+/* Main Container */
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  padding: 35px;
+  border: 1px solid rgba(66, 243, 106, 0.23);
+  border-radius: 35px;
+  background: linear-gradient(145deg, #0a100f, #060a09);
+  box-shadow: 0 25px 100px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: rgba(40, 230, 90, 0.07);
+  filter: blur(100px);
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.logo {
+  font-size: 58px;
+  color: var(--green);
+  filter: drop-shadow(0 0 15px rgba(66, 243, 106, 0.35));
+}
+
+.header-content h1 {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.header-content h1 span {
+  color: var(--green);
+}
+
+.header-content p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.header-content p span {
+  color: var(--green);
+  margin: 0 5px;
+}
+
+/* Stopwatch */
+
+.stopwatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 45px 0 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.timer-circle {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  padding: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(
+    from 220deg,
+    var(--green),
+    #0b6633,
+    #10251a,
+    var(--green)
+  );
+  box-shadow:
+    0 0 25px rgba(66, 243, 106, 0.12),
+    inset 0 0 20px rgba(66, 243, 106, 0.08);
+}
+
+.timer-content {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #080e0d;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.timer-label {
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  font-size: 65px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -3px;
+}
+
+.colon {
+  color: #78817d;
+  margin: 0 3px;
+}
+
+.milliseconds {
+  color: var(--green);
+}
+
+.timer-glow {
+  width: 140px;
+  height: 2px;
+  background: var(--green);
+  box-shadow: 0 0 20px 3px rgba(66, 243, 106, 0.5);
+  margin-top: 25px;
+}
+
+/* Buttons */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.btn {
+  min-width: 145px;
+  padding: 17px 24px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, #202725, #111715);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.btn i {
+  margin-right: 9px;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--green);
+}
+
+.start-btn {
+  background: var(--green);
+  color: #061009;
+  border-color: var(--green);
+  box-shadow: 0 0 25px rgba(66, 243, 106, 0.2);
+}
+
+.start-btn:hover {
+  background: #65ff83;
+  box-shadow: 0 0 30px rgba(66, 243, 106, 0.35);
+}
+
+.pause-btn:hover,
+.lap-btn:hover,
+.reset-btn:hover {
+  color: var(--green);
+}
+
+/* Lap Section */
+
+.laps-section {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  padding: 22px 25px;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.laps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.laps-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.laps-title i {
+  color: var(--green);
+  font-size: 22px;
+}
+
+.laps-title h2 {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.clear-btn {
+  border: none;
+  background: transparent;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.clear-btn i {
+  margin-left: 8px;
+}
+
+.lap-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 5px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.lap-item:last-child {
+  border-bottom: none;
+}
+
+.lap-item span {
+  color: var(--muted);
+}
+
+.lap-item strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 35px 10px;
+  color: var(--muted);
+}
+
+.empty-state i {
+  font-size: 28px;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  font-size: 14px;
+}
+
+/* Footer */
+
+footer {
+  text-align: center;
+  margin-top: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+footer p {
+  font-size: 10px;
+  color: #68736d;
+  letter-spacing: 3px;
+}
+
+footer span {
+  color: var(--green);
+  margin: 0 5px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .container {
+    padding: 25px 16px;
+    border-radius: 25px;
+  }
+
+  .header {
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 42px;
+  }
+
+  .header-content h1 {
+    font-size: 34px;
+  }
+
+  .header-content p {
+    font-size: 10px;
+  }
+
+  .stopwatch {
+    padding: 40px 0 25px;
+  }
+
+  .timer-circle {
+    width: 270px;
+    height: 270px;
+  }
+
+  .timer {
+    font-size: 48px;
+  }
+
+  .timer-label {
+    font-size: 11px;
+  }
+
+  .controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .btn {
+    min-width: 0;
+    padding: 15px 10px;
+    font-size: 14px;
+  }
+
+  .laps-section {
+    padding: 18px 14px;
+  }
+
+  .laps-title h2 {
+    font-size: 16px;
+  }
+
+  .lap-item {
+    font-size: 13px;
+  }
+
+  .clear-btn {
+    font-size: 12px;
+  }
+
+  footer p {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 350px) {
+  .timer-circle {
+    width: 235px;
+    height: 235px;
+  }
+
+  .timer {
+    font-size: 40px;
+  }
+}
+
+</style>
+<body>
+
+  <main class="container">
+
+    <header class="header">
+      <div class="logo">
+        <i class="fa-solid fa-stopwatch"></i>
+      </div>
+
+      <div class="header-content">
+        <h1>Stop<span>watch</span></h1>
+        <p>Start <span>•</span> Pause <span>•</span> Reset <span>•</span> Lap</p>
+      </div>
+    </header>
+
+    <section class="stopwatch">
+
+      <div class="timer-circle">
+        <div class="timer-content">
+          <p class="timer-label">MIN : SEC : MS</p>
+
+          <div class="timer">
+            <span class="minutes">00</span>
+            <span class="colon">:</span>
+            <span class="seconds">00</span>
+            <span class="colon">:</span>
+            <span class="milliseconds">00</span>
+          </div>
+
+          <div class="timer-glow"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn start-btn">
+          <i class="fa-solid fa-play"></i>
+          Start
+        </button>
+
+        <button class="btn pause-btn">
+          <i class="fa-solid fa-pause"></i>
+          Pause
+        </button>
+
+        <button class="btn lap-btn">
+          <i class="fa-solid fa-flag"></i>
+          Lap
+        </button>
+
+        <button class="btn reset-btn">
+          <i class="fa-solid fa-rotate-right"></i>
+          Reset
+        </button>
+      </div>
+
+    </section>
+
+    <section class="laps-section">
+
+      <!-- <div class="laps-header">
+        <div class="laps-title">
+          <i class="fa-solid fa-trophy"></i>
+          <h2>Lap Times</h2>
+        </div>
+
+        <button class="clear-btn">
+          Clear All
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div> -->
+
+      
+
+      <div class="empty-state">
+        <i class="fa-regular fa-clock"></i>
+        <p>Your lap times will appear here.</p>
+      </div>
+
+    </section>
+
+    <footer>
+      <p>PRECISION TIMING <span>•</span> EVERY SECOND COUNTS</p>
+    </footer>
+
+  </main>
+            <script src="./script.js" async defer></script>
+
+</body>
+</html>

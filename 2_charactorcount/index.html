@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Counter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+
+body.dark-mode {
+    background: #121212;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+
+.container {
+    width: 100%;
+    max-width: 520px;
+}
+
+.counter-card {
+    background: #fff;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.icon {
+    width: 55px;
+    height: 55px;
+    background: #e8edff;
+    color: #536dfe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.header h1 {
+    font-size: 25px;
+    color: #202536;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #8991a3;
+    font-size: 14px;
+}
+
+.input-section label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #343b4d;
+    margin-bottom: 10px;
+}
+
+textarea {
+    width: 100%;
+    height: 160px;
+    padding: 16px;
+    resize: none;
+    border: 1px solid #dce1eb;
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    font-size: 15px;
+    color: #333;
+    transition: 0.2s;
+}
+
+textarea:focus {
+    border-color: #536dfe;
+    box-shadow: 0 0 0 3px rgba(83,109,254,0.1);
+}
+
+textarea::placeholder {
+    color: #aab0bd;
+}
+
+.input-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #9299a8;
+}
+
+.dark{
+  padding: 10px;
+  border: none;
+  padding-left: 20px;
+  padding-right: 20px;
+  background-color: blue;
+  color: white;
+}
+
+.count {
+    color: #536dfe;
+    font-weight: 600;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.stat-box {
+    background: #f6f7fb;
+    padding: 17px 10px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat-box span {
+    font-size: 12px;
+    color: #858da0;
+}
+
+.stat-box h2 {
+    font-size: 24px;
+    color: #252c40;
+    margin-top: 8px;
+}
+
+.progress-section {
+    margin-top: 28px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #6f7789;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 7px;
+    background: #edf0f6;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: #536dfe;
+    border-radius: 20px;
+}
+
+.reset-btn {
+    width: 100%;
+    margin-top: 28px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #536dfe;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reset-btn:hover {
+    background: #4058e8;
+}
+
+@media (max-width: 480px) {
+    .counter-card {
+        padding: 24px 18px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+}
+
+</style>
+<body>
+
+    <main class="container">
+        <div class="counter-card">
+
+            <div class="header">
+              <button class="dark">Dark</button>
+                <div class="icon">Aa</div>
+                <h1>Character Counter</h1>
+                <p>Keep your message short and clear.</p>
+            </div>
+
+            <div class="input-section">
+                <label for="message">Your message</label>
+                <textarea 
+                    id="message"
+                    class="message"
+                    placeholder="Start typing something..."
+                    maxlength="200"
+                ></textarea>
+
+                <div class="input-footer">
+                    <span>Maximum 200 characters</span>
+                    <span class="count">0 / 200</span>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <span>Characters</span>
+                    <h2 class="characters">0</h2>
+                </div>
+
+                <!-- <div class="stat-box">
+                    <span>Words</span>
+                    <h2 class="words">0</h2>
+                </div> -->
+
+                <div class="stat-box">
+                    <span>Remaining</span>
+                    <h2 class="total">200</h2>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span>Character limit</span>
+                    <span>0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+            </div>
+
+            <button class="reset-btn">Reset Text</button>
+
+        </div>
+    </main>
+                <script src="./script.js" async defer></script>
+
+
+</body>
+</html>
